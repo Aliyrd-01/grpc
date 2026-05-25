@@ -1,0 +1,826 @@
+Сервис	Dev URL
+exchange-flows	https://exchange-flows.dev.lunupay.com
+auth	https://auth.lunu.dev
+viban	https://viban.dev.cleargate.pro
+payment-invoices	https://payment-invoices.dev.lunupay.com
+customers-data	https://customers-data.dev.lunupay.com
+file-storage	https://file-storage.dev.lunupay.com
+
+kubectl port-forward -n sessions-dev sessions-valkey-567fcfc4bd-w8w4p 50051:3333
+kubectl -n sessions-dev port-forward pod/sessions-86c678c784-2xzrw 51552:50051
+
+
+Email Sender
+
+Common sender
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"recipient":"a.sirotenko@lunu.io","to_any_custom_basic":{"subject":"Test Common","html":"<b>Test Common</b>","text":"Hi Test Common"}}' \
+	'localhost:50051' \
+	templates.common.EmailService.Send
+
+F2C sender
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"recipient":"a.sirotenko@lunu.io","to_any_custom_basic":{"subject":"Test Common","html":"<b>Test Common</b>","text":"Hi Test Common"}}' \
+	'localhost:50051' \
+	templates.f2c.EmailService.Send
+
+C2F sender
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"recipient":"a.sirotenko@lunu.io","to_any_custom_basic":{"subject":"Test Common","html":"<b>Test Common</b>","text":"Hi Test Common"}}' \
+	'localhost:50051' \
+	templates.f2c.EmailService.Send
+
+Check
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"recipient":"a.sirotenko@lunu.io","to_any_custom_basic":{"subject":"Test Common","html":"<b>Test Common</b>","text":"Hi Test Common"}}' \
+	'localhost:50051' \
+	grpc.health.v1.Health.Check
+
+Watch
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"recipient":"a.sirotenko@lunu.io","to_any_custom_basic":{"subject":"Test Common","html":"<b>Test Common</b>","text":"Hi Test Common"}}' \
+	'localhost:50051' \
+	grpc.health.v1.Health.Watch
+
+
+Oracle pool
+
+Subscribe
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":"5f9f2e7a-0a3e-4c2f-9f3e-6d42a3f3b7c3","network":"polygon","currency":"USDC","amount":"54","to_address":"0xa438B2dD4a6c8214c0Ea2a1CdD9C621fE204947F","transaction_hash":"0x0ee4aca7522d575a1cdd7cab6e2a30a9430e4f32531323148959209ccee3a962","callback_url":"https://webhook.site/3bacba55-29d0-4834-a95a-93c3d7cbb7ca","timeout_blockchain_sec":15,"destination_tag":null}' \
+	'localhost:31333' \
+	oracle_pool.v1.OraclePoolService.Subscribe
+
+Unsubscribe
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":"5f9f2e7a-0a3e-4c2f-9f3e-6d42a3f3b7c3","network":"polygon","currency":"USDC","amount":"54","to_address":"0xa438B2dD4a6c8214c0Ea2a1CdD9C621fE204947F","transaction_hash":"0x0ee4aca7522d575a1cdd7cab6e2a30a9430e4f32531323148959209ccee3a962","callback_url":"https://webhook.site/3bacba55-29d0-4834-a95a-93c3d7cbb7ca","timeout_blockchain_sec":15,"destination_tag":null}' \
+	'localhost:31333' \
+	oracle_pool.v1.OraclePoolService.Unsubscribe
+
+
+TaskFoundeByReserve
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":"5f9f2e7a-0a3e-4c2f-9f3e-6d42a3f3b7c3","network":"polygon","currency":"USDC","amount":"54","to_address":"0xa438B2dD4a6c8214c0Ea2a1CdD9C621fE204947F","transaction_hash":"0x0ee4aca7522d575a1cdd7cab6e2a30a9430e4f32531323148959209ccee3a962","callback_url":"https://webhook.site/3bacba55-29d0-4834-a95a-93c3d7cbb7ca","timeout_blockchain_sec":15,"destination_tag":null}' \
+	'localhost:31333' \
+	oracle_pool.v1.OraclePoolService.TaskFoundByReserve
+
+Get Transaction
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":"5f9f2e7a-0a3e-4c2f-9f3e-6d42a3f3b7c3","network":"polygon","currency":"USDC","amount":"54","to_address":"0xa438B2dD4a6c8214c0Ea2a1CdD9C621fE204947F","transaction_hash":"0x0ee4aca7522d575a1cdd7cab6e2a30a9430e4f32531323148959209ccee3a962","callback_url":"https://webhook.site/3bacba55-29d0-4834-a95a-93c3d7cbb7ca","timeout_blockchain_sec":15,"destination_tag":null}' \
+	'localhost:31333' \
+	oracle_pool.v1.OraclePoolService.GetTransaction
+
+Check
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":"5f9f2e7a-0a3e-4c2f-9f3e-6d42a3f3b7c3","network":"polygon","currency":"USDC","amount":"54","to_address":"0xa438B2dD4a6c8214c0Ea2a1CdD9C621fE204947F","transaction_hash":"0x0ee4aca7522d575a1cdd7cab6e2a30a9430e4f32531323148959209ccee3a962","callback_url":"https://webhook.site/3bacba55-29d0-4834-a95a-93c3d7cbb7ca","timeout_blockchain_sec":15,"destination_tag":null}' \
+	'localhost:31333' \
+	grpc.health.v1.Health.Check
+
+Watch
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":"5f9f2e7a-0a3e-4c2f-9f3e-6d42a3f3b7c3","network":"polygon","currency":"USDC","amount":"54","to_address":"0xa438B2dD4a6c8214c0Ea2a1CdD9C621fE204947F","transaction_hash":"0x0ee4aca7522d575a1cdd7cab6e2a30a9430e4f32531323148959209ccee3a962","callback_url":"https://webhook.site/3bacba55-29d0-4834-a95a-93c3d7cbb7ca","timeout_blockchain_sec":15,"destination_tag":null}' \
+	'localhost:31333' \
+	grpc.health.v1.Health.Check
+
+
+Order service
+
+Create order
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"idempotence_key":"f59fbd03-7a30-4bc3-8a2a-0144939f8a68","merchant_id":"0e1e905a-40cf-47c2-877f-aef8e2f732c4","source_type":"SOURCE_TYPE_WIDGET","source_id":"12345678901234567890123456789012","assetCode":"EUR","amount":"10.00","amount_side":"AMOUNT_SIDE_INPUT","allowedPaymentCurrencyCodes":["EUR"],"description":"test order","ttl_seconds":600}' \
+	'localhost:12333' \
+	orders.v1.OrdersService.CreateOrder
+
+Get Order Meta By Id
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"order_id":"019cd733-53dd-7572-82fc-915035aa4ca4"}' \
+	'localhost:12333' \
+	orders.v1.OrdersService.GetOrderMetaById
+
+Get Order Meta Legacy By Id
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"legacy_order_old_id":"019cd733-53dd-7572-82fc-915035aa4ca4"}' \
+	'localhost:12333' \
+	orders.v1.OrdersService.GetOrderMetaLegacyByOldId
+
+Health
+grpcurl -plaintext -emit-defaults 'localhost:12333' orders.v1.OrdersService.HealthCheck
+
+
+Email Verification 
+
+Get status
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":"019cd7bc-ac65-79b0-b2ce-ee36bc02585e"}' \
+	'localhost:23444' \
+	email_verification.EmailVerificationService.GetStatus
+
+
+Verify code
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":"019cd7bc-ac65-79b0-b2ce-ee36bc02585e","code":"000001"}' \
+	'localhost:23444' \
+	email_verification.EmailVerificationService.VerifyCode
+
+Request verification
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":"019cd7bc-ac65-79b0-b2ce-ee36bc02585e","task_service":"null","email":"a.sirotenko@lunu.io"}' \
+	'localhost:23444' \
+	email_verification.EmailVerificationService.RequestVerification
+
+
+
+
+Exchange Flows 
+
+Get Semulation
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"id":{"value":"AZzeDXDPcmGyICyl556OgA=="}}' \
+	'localhost:21333' \
+	exchange_flows.v1.ExchangeFlowsService.GetSimulation
+
+
+Create Semulation
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"source_asset":"BTC","target_asset":"AED","amount":"0.01","amount_kind":"AMOUNT_KIND_SOURCE","client_kind":"CLIENT_KIND_PAYMENTS"}' \
+	'localhost:21333' \
+	exchange_flows.v1.ExchangeFlowsService.CreateSimulation
+
+Get Run 
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"id":{"value":"AZzhuwMHdcCUqww3G+L08g=="}}' \
+	'localhost:21333' \
+	exchange_flows.v1.ExchangeFlowsService.GetRun
+
+Create Run
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"source_asset":"BNB","target_asset":"AED","amount":{"value":"AAAFAH+qAAAAAAAAAAAAAA=="},"client_kind":"CLIENT_KIND_PAYMENTS"}' \
+	'localhost:21333' \
+	exchange_flows.v1.ExchangeFlowsService.CreateRun
+
+
+в orders добавить
+
+Get Order Full By Id
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"order_id":"019ce210-c810-70a0-a88b-0c293e431523"}' \
+	'localhost:31333' \
+	orders.v1.OrdersService.GetOrderFullById
+
+Get Order Full Legacy By Old Id
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"legacy_order_old_id":"019ce210-c810-70a0-a88b-0c293e431523"}' \
+	'localhost:31333' \
+	orders.v1.OrdersService.GetOrderFullLegacyByOldId
+
+
+import Order
+grpcurl \
+	-plaintext \
+	-H 'x-migration-token':'F099759C-70FD-4D57-8C77-69F2AB4C29C9' \
+	-emit-defaults \
+	-d '{"orders":[{"idempotence_key":"{{$guid}}","merchant_id":"0e1e905a-40cf-47c2-877f-aef8e2f732c4","source_type":"SOURCE_TYPE_WIDGET","source_id":"12345678901234567890123456789013","asset_сode":"EUR","amount":"10.00","amount_side":"AMOUNT_SIDE_INPUT","allowed_payment_currency_codes":["EUR"],"description":"test order","ttl_seconds":600,"email":"a.sirotenko@lunu.io","old_id":"{{$guid}}","created_at":"2026-03-12T13:32:27.831Z","expires":"2026-03-12T13:32:27.831Z","receipt_code":"{{$guid}}"}]}' \
+	'localhost:12333' \
+	orders.v1.OrdersService.ImportOrders
+
+Script
+pm.test("imported_count is 1", () => {
+  const msg = pm.response.messages.idx(0).data;
+  pm.expect(msg.imported_count).to.eql(1);
+});
+
+pm.test("already_present_count is 0", () => {
+  const msg = pm.response.messages.idx(0).data;
+  pm.expect(msg.already_present_count).to.eql(0);
+});
+
+pm.test('Status is OK (0)', () => {
+  pm.response.to.have.statusCode(0);
+});
+
+
+
+
+Crypto Exhange
+
+Health Check
+grpcurl -plaintext -emit-defaults 'localhost:41333' grpc.health.v1.Health.Check
+
+Scripts
+pm.test('Status is OK (0)', () => {
+  pm.response.to.have.statusCode(0);
+});
+
+pm.test('Response status is SERVING', () => {
+  const response = pm.response.messages.all();
+  const body = response[0].data;
+  pm.expect(body).to.have.property('status', 'SERVING');
+});
+
+
+Get Exchange Kind Infos
+grpcurl -plaintext -emit-defaults 'localhost:41333' crypto_exchanges.v1.CryptoExchangesService.GetExchangeKindInfos
+
+
+Scripts
+pm.test('Status is OK (0)', () => {
+  pm.response.to.have.statusCode(0);
+});
+
+pm.test('Response has infos array', () => {
+  const response = pm.response.messages.all();
+  pm.expect(response).to.be.an('array').that.is.not.empty;
+  const body = response[0].data;
+  pm.expect(body).to.have.property('infos');
+  pm.expect(body.infos).to.be.an('array').that.is.not.empty;
+});
+
+pm.test('Each info item has required fields', () => {
+  const response = pm.response.messages.all();
+  const body = response[0].data;
+  body.infos.forEach((info, index) => {
+    pm.expect(info, `infos[${index}] should have features`).to.have.property('features');
+    pm.expect(info.features, `infos[${index}].features should be an array`).to.be.an('array').that.is.not.empty;
+    info.features.forEach((f, fi) => {
+      pm.expect(f, `infos[${index}].features[${fi}] should be a string`).to.be.a('string').that.is.not.empty;
+    });
+    pm.expect(info, `infos[${index}] should have exchange_key_id`).to.have.property('exchange_key_id');
+    pm.expect(info.exchange_key_id, `infos[${index}].exchange_key_id should be an object`).to.be.an('object');
+    pm.expect(info.exchange_key_id, `infos[${index}].exchange_key_id should have value`).to.have.property('value');
+    pm.expect(info.exchange_key_id.value, `infos[${index}].exchange_key_id.value should be a non-empty string`).to.be.a('string').that.is.not.empty;
+    pm.expect(info, `infos[${index}] should have kind`).to.have.property('kind');
+    pm.expect(info.kind, `infos[${index}].kind should be a string`).to.be.a('string').that.is.not.empty;
+    pm.expect(info, `infos[${index}] should have description`).to.have.property('description');
+    pm.expect(info.description, `infos[${index}].description should be a string`).to.be.a('string');
+  });
+});
+
+
+Watch
+grpcurl -plaintext -emit-defaults 'localhost:41333' grpc.health.v1.Health.Watch
+
+
+Get Deposit Address
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"exchange_key_id":{"value":"LioFr9sRQz6K10VWGnSoKg=="},"kind":"EXCHANGE_KIND_GATE","asset":"BTC"}' \
+	'localhost:41333' \
+	crypto_exchanges.v1.CryptoExchangesService.GetDepositAddress
+
+Script
+pm.test("Status is OK", () => {
+  pm.response.to.have.statusCode(0);
+});
+
+pm.test("Response has asset and address", () => {
+  const msg = pm.response.messages.idx(0).data;
+  pm.expect(msg).to.have.property("asset", "BTC");
+  pm.expect(msg).to.have.property("address", "tb1qm9dpw3qxvw8u2l2vca3h0r4szgt0xe93mt8kc8");
+});
+
+
+Get Exchange Info
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"from_asset":"BTC","to_asset":"USDT","kind":"EXCHANGE_KIND_GATE"}' \
+	'localhost:41333' \
+	crypto_exchanges.v1.CryptoExchangesService.GetExchangeInfo
+
+Script
+// Test 1: Validate response structure
+pm.test("Response has expected fields", function () {
+    const message = pm.response.messages.idx(0);
+    pm.expect(message).to.not.be.undefined;
+    const data = message.data;
+    pm.expect(data).to.be.an("object");
+    pm.expect(data).to.have.property("fees");
+    pm.expect(data.fees).to.be.an("object");
+    pm.expect(data.fees).to.have.property("taker_fee");
+    pm.expect(data).to.have.property("precision");
+    pm.expect(data.precision).to.be.an("object");
+    pm.expect(data.precision).to.have.property("min_base");
+    pm.expect(data.precision).to.have.property("min_quote");
+    pm.expect(data.precision).to.have.property("base_precision");
+    pm.expect(data.precision).to.have.property("quote_precision");
+});
+
+// Test 2: Status code is OK (0)
+pm.test("Status code is OK (0)", function () {
+    pm.response.to.have.statusCode(0);
+});
+
+
+
+Get Withdrawal Info
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"asset":"BTC","network":"BTC","kind":"EXCHANGE_KIND_GATE"}' \
+	'localhost:41333' \
+	crypto_exchanges.v1.CryptoExchangesService.GetWithdrawalInfo
+
+Script
+pm.test("Status is OK", () => {
+  pm.response.to.have.statusCode(0);
+});
+
+pm.test("Response has correct fees structure", () => {
+  const data = pm.response.messages.idx(0).data;
+  pm.expect(data).to.have.nested.property("fees");
+  pm.expect(data).to.have.nested.property("fees.network_fee");
+  pm.expect(data).to.have.nested.property("fees.exchange_fee");
+  pm.expect(data.fees.network_fee).to.have.property("value");
+  pm.expect(data.fees.exchange_fee).to.have.property("value");
+});
+
+
+Create Exchange
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"client_id":"test-client-001","kind":"EXCHANGE_KIND_GATE","exchange_key_id":{"value":"LioFr9sRQz6K10VWGnSoKg=="},"from_asset":"BTC","to_asset":"ETH","amount":{"value":"AABAHwAAAAAAAAAAAAAAAA=="},"side":"EXCHANGE_SIDE_FROM"}' \
+	'localhost:41333' \
+	crypto_exchanges.v1.CryptoExchangesService.CreateExchange
+
+Script 
+pm.test("Status is OK", () => {
+  pm.response.to.have.statusCode(0);
+});
+
+pm.test("Response has correct structure", () => {
+  const data = pm.response.messages.idx(0).data;
+
+  // meta
+  pm.expect(data).to.have.property("meta");
+  pm.expect(data.meta).to.have.nested.property("id.value");
+  pm.expect(data.meta).to.have.nested.property("created_at.value");
+  pm.expect(data.meta).to.have.property("client_id");
+  pm.expect(data.meta).to.have.nested.property("exchange_key_id.value");
+  pm.expect(data.meta).to.have.property("kind");
+  pm.expect(data.meta).to.have.property("from_asset");
+  pm.expect(data.meta).to.have.property("to_asset");
+  pm.expect(data.meta).to.have.property("side");
+  pm.expect(data.meta).to.have.nested.property("amount.value");
+  pm.expect(data.meta).to.have.nested.property("updated_at.value");
+
+  // progress
+  pm.expect(data).to.have.property("progress");
+});
+
+
+Find Exchange
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":{"value":"AZznHjvpcqGrY/Keo2I4CQ=="}}' \
+	'localhost:41333' \
+	crypto_exchanges.v1.CryptoExchangesService.FindExchange
+
+Script
+pm.test("status is OK", () => {
+  pm.response.to.have.statusCode(0);
+});
+
+pm.test("has meta", () => {
+  const msg = pm.response.messages.all()[0].data;
+  pm.expect(msg).to.have.property("meta");
+});
+
+pm.test("has progress", () => {
+  const msg = pm.response.messages.all()[0].data;
+  pm.expect(msg).to.have.property("progress");
+});
+
+
+Create  Withdrawal
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"client_id":"test-client-001","kind":"EXCHANGE_KIND_GATE","asset":"BTC","amount":{"value":"AAAgAAAAAAAAAAAAAAAAAA=="},"network":"BTC","address":"bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh","type":{"withdrawal":{}}}' \
+	'localhost:41333' \
+	crypto_exchanges.v1.CryptoExchangesService.CreateWithdrawal
+
+Script 
+pm.test("status is OK", () => {
+  pm.response.to.have.statusCode(0);
+});
+
+pm.test("response has all expected fields", () => {
+  const msg = pm.response.messages.all()[0].data;
+  const meta = msg.meta;
+
+  pm.expect(msg).to.have.property("meta");
+  pm.expect(msg).to.have.property("progress");
+
+  pm.expect(meta).to.have.property("id");
+  pm.expect(meta.id).to.have.property("value");
+
+  pm.expect(meta).to.have.property("type");
+  pm.expect(meta).to.have.property("client_id");
+
+  pm.expect(meta).to.have.property("exchange_key_id");
+  pm.expect(meta.exchange_key_id).to.have.property("value");
+
+  pm.expect(meta).to.have.property("kind");
+  pm.expect(meta).to.have.property("asset");
+
+  pm.expect(meta).to.have.property("amount");
+  pm.expect(meta.amount).to.have.property("value");
+
+  pm.expect(meta).to.have.property("network");
+  pm.expect(meta).to.have.property("address");
+
+  pm.expect(meta).to.have.property("created_at");
+  pm.expect(meta.created_at).to.have.property("value");
+
+  pm.expect(meta).to.have.property("updated_at");
+  pm.expect(meta.updated_at).to.have.property("value");
+});
+
+Find Withdrawal
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"task_id":{"value":"AZznZ5/UdVGlUL1pKfq5XQ=="}}' \
+	'localhost:41333' \
+	crypto_exchanges.v1.CryptoExchangesService.FindWithdrawal
+
+Script
+pm.test("status is OK", () => {
+  pm.response.to.have.statusCode(0);
+});
+
+pm.test("response has meta and progress", () => {
+  const msg = pm.response.messages.all()[0].data;
+  pm.expect(msg).to.have.property("meta");
+  pm.expect(msg).to.have.property("progress");
+});
+
+
+Payment Invoice
+
+Create Invoice
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"source_asset":{"symbol":"BTC"},"fee_config":{"fee_retailer_percent":{"value":"AQAAAAAAAAAAAAAAAAACAA=="},"fee_customer_percent":{"value":"BQAAAAAAAAAAAAAAAAADAA=="}},"id":{"value":"DCqmpemcScOLbcQ/vQYCSg=="},"account_id":{"value":"AZrFdpa0c8Cuik++COQmSA=="},"target_asset":{"symbol":"EUR"},"order_id":{"value":"AZziEMgQcKCoiwwpPkMVIw=="},"expires_at":{"value":"2026-12-31T23:59:59Z"},"customer_id":{"value":"O/cRRaqPRbqc1baHcgV9Lg=="},"amount":{"source":{"value":"DAAAAAAAAAAAAAAAAAAAAA=="}}}' \
+	'localhost:1033' \
+	payment_invoices.v1.PaymentInvoicesService.CreateInvoice
+
+Script
+// Test 1: Check that the status code is 0 (OK)
+pm.test("Status code is 0 (OK)", function () {
+    pm.response.to.have.statusCode(0);
+});
+
+// Test 2: Check that the response contains the correct structure and parameter names
+pm.test("Response has correct structure and parameter names", function () {
+    const message = pm.response.messages.idx(0);
+    pm.expect(message).to.not.be.null;
+
+    const data = message.data;
+    pm.expect(data).to.be.an("object");
+
+    // id.value
+    pm.expect(data).to.have.property("id");
+    pm.expect(data.id).to.have.property("value");
+
+    // order_id.value
+    pm.expect(data).to.have.property("order_id");
+    pm.expect(data.order_id).to.have.property("value");
+
+    // account_id.value
+    pm.expect(data).to.have.property("account_id");
+    pm.expect(data.account_id).to.have.property("value");
+
+    // customer_id.value
+    pm.expect(data).to.have.property("customer_id");
+    pm.expect(data.customer_id).to.have.property("value");
+
+    // source_asset.symbol
+    pm.expect(data).to.have.property("source_asset");
+    pm.expect(data.source_asset).to.have.property("symbol");
+
+    // target_asset.symbol
+    pm.expect(data).to.have.property("target_asset");
+    pm.expect(data.target_asset).to.have.property("symbol");
+
+    // created_at.value
+    pm.expect(data).to.have.property("created_at");
+    pm.expect(data.created_at).to.have.property("value");
+
+    // expires_at.value
+    pm.expect(data).to.have.property("expires_at");
+    pm.expect(data.expires_at).to.have.property("value");
+
+    // updated_at.value
+    pm.expect(data).to.have.property("updated_at");
+    pm.expect(data.updated_at).to.have.property("value");
+
+    // amount.source.value
+    pm.expect(data).to.have.property("amount");
+    pm.expect(data.amount).to.have.property("target");
+    pm.expect(data.amount.target).to.have.property("value");
+
+    // failed.quote_calculation
+    pm.expect(data).to.have.property("pending");
+    pm.expect(data.pending).to.have.property("created");
+});
+
+
+Get Invoice
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"id":{"value":"DCqmpemcScOLbcQ/vQYCSg=="}}' \
+	'localhost:1033' \
+	payment_invoices.v1.PaymentInvoicesService.GetInvoice
+
+Script
+// Test 1: Check that the status code is 0 (OK)
+pm.test("Status code is 0 (OK)", function () {
+    pm.response.to.have.statusCode(0);
+});
+
+// Test 2: Check that the response contains the correct structure and parameter names
+pm.test("Response has correct structure and parameter names", function () {
+    const message = pm.response.messages.idx(0);
+    pm.expect(message).to.not.be.null;
+
+    const data = message.data;
+    pm.expect(data).to.be.an("object");
+
+    // id.value
+    pm.expect(data).to.have.property("id");
+    pm.expect(data.id).to.have.property("value");
+
+    // order_id.value
+    pm.expect(data).to.have.property("order_id");
+    pm.expect(data.order_id).to.have.property("value");
+
+    // account_id.value
+    pm.expect(data).to.have.property("account_id");
+    pm.expect(data.account_id).to.have.property("value");
+
+    // customer_id.value
+    pm.expect(data).to.have.property("customer_id");
+    pm.expect(data.customer_id).to.have.property("value");
+
+    // source_asset.symbol
+    pm.expect(data).to.have.property("source_asset");
+    pm.expect(data.source_asset).to.have.property("symbol");
+
+    // target_asset.symbol
+    pm.expect(data).to.have.property("target_asset");
+    pm.expect(data.target_asset).to.have.property("symbol");
+
+    // created_at.value
+    pm.expect(data).to.have.property("created_at");
+    pm.expect(data.created_at).to.have.property("value");
+
+    // expires_at.value
+    pm.expect(data).to.have.property("expires_at");
+    pm.expect(data.expires_at).to.have.property("value");
+
+    // updated_at.value
+    pm.expect(data).to.have.property("updated_at");
+    pm.expect(data.updated_at).to.have.property("value");
+
+    // amount.source.value
+    pm.expect(data).to.have.property("amount");
+    pm.expect(data.amount).to.have.property("source");
+    pm.expect(data.amount.source).to.have.property("value");
+
+    // failed.quote_calculation
+    pm.expect(data).to.have.property("failed");
+    pm.expect(data.failed).to.have.property("quote_calculation");
+});
+
+
+Check
+grpcurl -plaintext -emit-defaults 'localhost:1033' grpc.health.v1.Health.Check 
+
+Script
+// Test 1: Check that the status code is 0 (OK)
+pm.test("Status code is 0 (OK)", function () {
+    pm.response.to.have.statusCode(0);
+});
+
+// Test 2: Check that the response contains the correct structure and parameter names
+pm.test("Response has correct structure and parameter names", function () {
+    const message = pm.response.messages.idx(0);
+    pm.expect(message).to.not.be.null;
+
+    const data = message.data;
+    pm.expect(data).to.be.an("object");
+
+    // status
+    pm.expect(data).to.have.property("status");
+    pm.expect(data.status).to.be.a("string");
+});
+
+
+
+Get Invoice By Order
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"order_id":{"value":"AZziEMgQcKCoiwwpPkMVIw=="}}' \
+	'localhost:1033' \
+	payment_invoices.v1.PaymentInvoicesService.GetInvoiceByOrder
+
+Script
+// Test 1: Check that the status code is 0 (OK)
+pm.test("Status code is 0 (OK)", function () {
+    pm.response.to.have.statusCode(0);
+});
+
+// Test 2: Check that the response contains the correct structure and parameter names
+pm.test("Response has correct structure and parameter names", function () {
+    const message = pm.response.messages.idx(0);
+    pm.expect(message).to.not.be.null;
+
+    const data = message.data;
+    pm.expect(data).to.be.an("object");
+
+    // id.value
+    pm.expect(data).to.have.property("id");
+    pm.expect(data.id).to.have.property("value");
+
+    // order_id.value
+    pm.expect(data).to.have.property("order_id");
+    pm.expect(data.order_id).to.have.property("value");
+
+    // account_id.value
+    pm.expect(data).to.have.property("account_id");
+    pm.expect(data.account_id).to.have.property("value");
+
+    // customer_id.value
+    pm.expect(data).to.have.property("customer_id");
+    pm.expect(data.customer_id).to.have.property("value");
+
+    // source_asset.symbol
+    pm.expect(data).to.have.property("source_asset");
+    pm.expect(data.source_asset).to.have.property("symbol");
+
+    // target_asset.symbol
+    pm.expect(data).to.have.property("target_asset");
+    pm.expect(data.target_asset).to.have.property("symbol");
+
+    // created_at.value
+    pm.expect(data).to.have.property("created_at");
+    pm.expect(data.created_at).to.have.property("value");
+
+    // expires_at.value
+    pm.expect(data).to.have.property("expires_at");
+    pm.expect(data.expires_at).to.have.property("value");
+
+    // updated_at.value
+    pm.expect(data).to.have.property("updated_at");
+    pm.expect(data.updated_at).to.have.property("value");
+
+    // amount.source.value
+    pm.expect(data).to.have.property("amount");
+    pm.expect(data.amount).to.have.property("target");
+    pm.expect(data.amount.target).to.have.property("value");
+
+    // failed.quote_calculation
+    pm.expect(data).to.have.property("failed");
+    pm.expect(data.failed).to.have.property("exchange_flows");
+});
+ 
+
+Cancel Invoice
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-d '{"id":{"value":"G0wdxPV+RvyvQXAqz+PRWw=="}}' \
+	'localhost:1033' \
+	payment_invoices.v1.PaymentInvoicesService.CancelInvoice
+
+
+Script 
+
+pm.test("", function () {
+    const message = pm.response.messages.idx(0);
+    pm.expect(message).to.not.be.null;
+    const data = message.data;
+    pm.expect(data).to.be.an("object");
+    pm.expect(data).to.have.property("id");
+    pm.expect(data.id).to.have.property("value");
+    pm.expect(data).to.have.property("order_id");
+    pm.expect(data.order_id).to.have.property("value");
+    pm.expect(data).to.have.property("account_id");
+    pm.expect(data.account_id).to.have.property("value");
+    pm.expect(data).to.have.property("customer_id");
+    pm.expect(data.customer_id).to.have.property("value");
+    pm.expect(data).to.have.property("source_asset");
+    pm.expect(data.source_asset).to.have.property("symbol");
+    pm.expect(data).to.have.property("target_asset");
+    pm.expect(data.target_asset).to.have.property("symbol");
+    pm.expect(data).to.have.property("created_at");
+    pm.expect(data.created_at).to.have.property("value");
+    pm.expect(data).to.have.property("expires_at");
+    pm.expect(data.expires_at).to.have.property("value");
+    pm.expect(data).to.have.property("updated_at");
+    pm.expect(data.updated_at).to.have.property("value");
+    pm.expect(data).to.have.property("amount");
+    pm.expect(data.amount).to.have.property("target");
+    pm.expect(data.amount.target).to.have.property("value");
+    pm.expect(data).to.have.property("cancelled");
+    pm.expect(data.cancelled).to.have.property("cancelled_at");
+    pm.expect(data.source_asset.symbol).to.eql("BTC");
+    pm.expect(data.target_asset.symbol).to.eql("USD");
+});
+
+
+
+File Storage 
+
+Create File
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-proto '/D:/Job/lunu/lunusolution/backend/services/file-storage/file-storage-types/proto/file_storage.proto' \
+	-import-path '/D:/Job/lunu/lunusolution/backend/services/file-storage/file-storage-types/proto' \
+	-d '{"object_key":"kyc/{{$guid}}/passport.jpg","bucket":"KYC","file":"aGVsbG8="}' \
+	'localhost:333' \
+	file_storage.FileStorage.CreateFile
+
+List File
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-proto '/D:/Job/lunu/lunusolution/backend/services/file-storage/file-storage-types/proto/file_storage.proto' \
+	-import-path '/D:/Job/lunu/lunusolution/backend/services/file-storage/file-storage-types/proto' \
+	-d '{"prefix":"kyc/","bucket":"KYC"}' \
+	'localhost:333' \
+	file_storage.FileStorage.ListFiles
+
+Delete File
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-proto '/D:/Job/lunu/lunusolution/backend/services/file-storage/file-storage-types/proto/file_storage.proto' \
+	-import-path '/D:/Job/lunu/lunusolution/backend/services/file-storage/file-storage-types/proto' \
+	-d '{"object_keys":["kyc/550e8400-e29b-41d4-a716-446655440000/passport.jpg"],"bucket":"KYC"}' \
+	'localhost:333' \
+	file_storage.FileStorage.DeleteFile
+
+Get File
+grpcurl \
+	-plaintext \
+	-emit-defaults \
+	-proto '/D:/Job/lunu/lunusolution/backend/services/file-storage/file-storage-types/proto/file_storage.proto' \
+	-import-path '/D:/Job/lunu/lunusolution/backend/services/file-storage/file-storage-types/proto' \
+	-d '{"object_key":"kyc/bbec1215-4fce-4e5d-8f1b-cbef5a271c1e/passport.jpg","bucket":"KYC"}' \
+	'localhost:333' \
+	file_storage.FileStorage.GetFile

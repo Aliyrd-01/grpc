@@ -1,0 +1,180 @@
+{
+  "info": {
+    "name": "Lunu — gRPC (dev)",
+    "description": "gRPC smoke collection (dev). Targets local port-forwards. Set per-service hosts (e.g. localhost:31333) as needed. Metadata auth is unknown; add if needed.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "oracle_pool_host", "value": "localhost:31333" },
+    { "key": "email_sender_host", "value": "localhost:50051" },
+    { "key": "email_verification_host", "value": "localhost:23444" },
+    { "key": "orders_host", "value": "localhost:12333" },
+    { "key": "grpc_metadata_authorization", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "oracle_pool.v1.OraclePoolService",
+      "item": [
+        {
+          "name": "Subscribe",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{oracle_pool_host}}/oracle_pool.v1.OraclePoolService/Subscribe",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"taskId\": \"5f9f2e7a-0a3e-4c2f-9f3e-6d42a3f3b7c3\",\n  \"currency\": \"USDC\",\n  \"network\": \"polygon\",\n  \"amount\": \"54\",\n  \"toAddress\": \"0xa438B2dD4a6c8214c0Ea2a1CdD9C621fE204947F\",\n  \"callbackUrl\": \"https://webhook.site/3bacba55-29d0-4834-a95a-93c3d7cbb7ca\",\n  \"timeoutBlockchainSec\": 15\n}"
+            }
+          }
+        },
+        {
+          "name": "Unsubscribe",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{oracle_pool_host}}/oracle_pool.v1.OraclePoolService/Unsubscribe",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"taskId\": \"5f9f2e7a-0a3e-4c2f-9f3e-6d42a3f3b7c3\",\n  \"network\": \"polygon\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TaskFoundByReserve",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{oracle_pool_host}}/oracle_pool.v1.OraclePoolService/TaskFoundByReserve",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"taskId\": \"5f9f2e7a-0a3e-4c2f-9f3e-6d42a3f3b7c3\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GetTransaction",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{oracle_pool_host}}/oracle_pool.v1.OraclePoolService/GetTransaction",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"network\": \"polygon\",\n  \"transactionHash\": \"0x0ee4aca7522d575a1cdd7cab6e2a30a9430e4f32531323148959209ccee3a962\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Health.Check",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{oracle_pool_host}}/grpc.health.v1.Health/Check",
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "email-sender",
+      "item": [
+        {
+          "name": "common.Send",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{email_sender_host}}/templates.common.EmailService/Send",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"a.sirotenko@lunu.io\",\n  \"toAnyCustomBasic\": {\n    \"subject\": \"Test Common\",\n    \"content\": \"Hi Test Common\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "f2c.Send",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{email_sender_host}}/templates.f2c.EmailService/Send",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"a.sirotenko@lunu.io\",\n  \"toCustomerAuthEmailConfirmation\": {\n    \"code\": \"000000\",\n    \"dateTime\": \"2026-03-11T00:00:00Z\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "c2f.Send",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{email_sender_host}}/templates.c2f.EmailService/Send",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"a.sirotenko@lunu.io\",\n  \"toAnyCustomBasic\": {\n    \"subject\": \"Test C2F\",\n    \"content\": \"Hi Test C2F\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Health.Check",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{email_sender_host}}/grpc.health.v1.Health/Check",
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "email_verification.EmailVerificationService",
+      "item": [
+        {
+          "name": "GetStatus",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{email_verification_host}}/email_verification.EmailVerificationService/GetStatus",
+            "body": { "mode": "raw", "raw": "{\n  \"taskId\": \"019cd7bc-ac65-79b0-b2ce-ee36bc02585e\"\n}" }
+          }
+        },
+        {
+          "name": "VerifyCode",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{email_verification_host}}/email_verification.EmailVerificationService/VerifyCode",
+            "body": { "mode": "raw", "raw": "{\n  \"taskId\": \"019cd7bc-ac65-79b0-b2ce-ee36bc02585e\",\n  \"code\": \"000000\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "orders.v1.OrdersService",
+      "item": [
+        {
+          "name": "HealthCheck",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{orders_host}}/orders.v1.OrdersService/HealthCheck",
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        },
+        {
+          "name": "CreateOrder",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{orders_host}}/orders.v1.OrdersService/CreateOrder",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idempotenceKey\": \"f59fbd03-7a30-4bc3-8a2a-0144939f8a68\",\n  \"merchantId\": \"0e1e905a-40cf-47c2-877f-aef8e2f732c4\",\n  \"sourceType\": \"SOURCE_TYPE_WIDGET\",\n  \"sourceId\": \"12345678901234567890123456789012\",\n  \"assetCode\": \"EUR\",\n  \"amount\": \"10.00\",\n  \"amountSide\": \"AMOUNT_SIDE_INPUT\",\n  \"allowedPaymentCurrencyCodes\": [\"EUR\"],\n  \"description\": \"test order\",\n  \"ttlSeconds\": 600\n}"
+            }
+          }
+        },
+        {
+          "name": "GetOrderMetaById",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{orders_host}}/orders.v1.OrdersService/GetOrderMetaById",
+            "body": { "mode": "raw", "raw": "{\n  \"orderId\": \"019cd733-53dd-7572-82fc-915035aa4ca4\"\n}" }
+          }
+        },
+        {
+          "name": "GetOrderMetaLegacyByOldId",
+          "request": {
+            "method": "GRPC",
+            "url": "grpc://{{orders_host}}/orders.v1.OrdersService/GetOrderMetaLegacyByOldId",
+            "body": { "mode": "raw", "raw": "{\n  \"legacyOrderOldId\": \"019cd733-53dd-7572-82fc-915035aa4ca4\"\n}" }
+          }
+        }
+      ]
+    }
+  ]
+}

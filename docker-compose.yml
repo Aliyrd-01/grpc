@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  grpc-tests:
+    image: lunu/grpc-tests:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - KUBECONFIG_DATA=${KUBECONFIG_DATA:-}
+      - KUBE_CONTEXT=${KUBE_CONTEXT:-}
+      - ARTIFACTS_DIR=/artifacts
+    volumes:
+      - ./artifacts:/artifacts
+      - ${KUBECONFIG_FILE:-./.kube/config}:/kube/config:ro

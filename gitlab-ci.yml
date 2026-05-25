@@ -1,0 +1,118 @@
+stages:
+  - grpc-smoke
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_COMMIT_BRANCH
+
+grpc_smoke_tests:
+  stage: grpc-smoke
+  image: mcr.microsoft.com/powershell:7.4-alpine-3.20
+  variables:
+    KUBECONFIG: "$CI_PROJECT_DIR/.kube/config"
+    KUBECTL_VERSION: "v1.30.2"
+    GRPCURL_VERSION: "1.9.1"
+  before_script:
+    - apk add --no-cache curl tar gzip
+  script:
+    # Setup directories
+    - |
+      pwsh -NoProfile -Command '
+        $ErrorActionPreference = "Stop"
+        New-Item -ItemType Directory -Force -Path "$env:CI_PROJECT_DIR/.tools" | Out-Null
+        New-Item -ItemType Directory -Force -Path "$env:CI_PROJECT_DIR/.kube" | Out-Null
+        Write-Host "Directories created" -ForegroundColor Green
+      '
+    # Decode kubeconfig
+    - |
+      pwsh -NoProfile -Command '
+        $ErrorActionPreference = "Stop"
+        $kubeconfigBase64 = if ($env:KUBECONFIG_B64) { $env:KUBECONFIG_B64 } else { $env:KUBECONFIG_DATA }
+        if (-not $kubeconfigBase64) {
+          throw "KUBECONFIG_B64 (or fallback KUBECONFIG_DATA) is empty. Re-upload the current kubeconfig to GitLab CI/CD variables."
+        }
+
+        [IO.File]::WriteAllBytes($env:KUBECONFIG, [Convert]::FromBase64String($kubeconfigBase64))
+        Write-Host "Kubeconfig decoded" -ForegroundColor Green
+      '
+    # Download kubectl
+    - |
+      pwsh -NoProfile -Command '
+        $ErrorActionPreference = "Stop"
+        $url = "https://dl.k8s.io/release/$env:KUBECTL_VERSION/bin/linux/amd64/kubectl"
+        Invoke-WebRequest -Uri $url -OutFile "$env:CI_PROJECT_DIR/.tools/kubectl"
+        & chmod +x "$env:CI_PROJECT_DIR/.tools/kubectl"
+        Write-Host "kubectl downloaded" -ForegroundColor Green
+      '
+    # Download grpcurl
+    - |
+      pwsh -NoProfile -Command '
+        $ErrorActionPreference = "Stop"
+        $url = "https://github.com/fullstorydev/grpcurl/releases/download/v$env:GRPCURL_VERSION/grpcurl_$env:GRPCURL_VERSION`_linux_x86_64.tar.gz"
+        $tgz = "$env:CI_PROJECT_DIR/.tools/grpcurl.tgz"
+        Invoke-WebRequest -Uri $url -OutFile $tgz
+        & tar -xzf $tgz -C "$env:CI_PROJECT_DIR/.tools"
+        & chmod +x "$env:CI_PROJECT_DIR/.tools/grpcurl"
+        Write-Host "grpcurl downloaded" -ForegroundColor Green
+      '
+    # Verify tools
+    - |
+      pwsh -NoProfile -Command '
+        $env:PATH = "$env:CI_PROJECT_DIR/.tools:$env:PATH"
+        kubectl version --client
+        grpcurl -version
+      '
+    # Set kube context if provided
+    - |
+      pwsh -NoProfile -Command '
+        if ($env:KUBE_CONTEXT) {
+          kubectl config use-context $env:KUBE_CONTEXT
+          Write-Host "K8s context set to: $env:KUBE_CONTEXT" -ForegroundColor Green
+        }
+      '
+    # Verify script file exists and is valid
+    - |
+      pwsh -NoProfile -Command '
+        $scriptPath = "$env:CI_PROJECT_DIR/grpc-test-automation.ps1"
+        if (-not (Test-Path $scriptPath)) {
+          Write-Error "Script file not found: $scriptPath"
+          exit 1
+        }
+
+        Write-Host "Using script: $scriptPath" -ForegroundColor Cyan
+        $firstLine = Get-Content $scriptPath -TotalCount 1
+        Write-Host "Script first line: $firstLine" -ForegroundColor Cyan
+        if ($firstLine -notmatch "^#") {
+          Write-Error "Script does not start with comment - possible corruption"
+          exit 1
+        }
+        Write-Host "Script file validated" -ForegroundColor Green
+      '
+    # Run tests with verbose output
+    - |
+      pwsh -NoProfile -Command '
+        $ErrorActionPreference = "Continue"
+        $VerbosePreference = "Continue"
+        $env:PATH = "$env:CI_PROJECT_DIR/.tools:$env:PATH"
+        
+        Write-Host "=== Starting gRPC Tests ===" -ForegroundColor Cyan
+        $scriptPath = "$env:CI_PROJECT_DIR/grpc-test-automation.ps1"
+        Write-Host "Script path: $scriptPath" -ForegroundColor Gray
+        Write-Host "Working directory: $(Get-Location)" -ForegroundColor Gray
+        Write-Host "kubectl path: $(Get-Command kubectl).Source" -ForegroundColor Gray
+        Write-Host "grpcurl path: $(Get-Command grpcurl).Source" -ForegroundColor Gray
+        
+        & pwsh -NoProfile -File $scriptPath *>&1
+        $exitCode = $LASTEXITCODE
+        
+        Write-Host "=== Script finished with exit code: $exitCode ===" -ForegroundColor Cyan
+        if ($exitCode -ne 0) { exit $exitCode }
+      '
+  rules:
+    - when: always
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - .
